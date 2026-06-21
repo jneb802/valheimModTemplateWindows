@@ -1,0 +1,37 @@
+# Build outputs
+bin/
+obj/
+
+# Log files
+logoutput.log
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+.cursor/
+*.user
+*.suo
+
+# Rider
+/shelf/
+/workspace.xml
+/modules.xml
+/contentModel.xml
+*.iml
+/projectSettingsUpdater.xml
+/queries/
+/dataSources/
+/dataSources.local.xml
+/httpRequests/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+
+CLAUDE.md
