@@ -7,7 +7,8 @@ A minimal template for creating Valheim mods with BepInEx on Windows.
 - Windows with Valheim installed through Steam
 - .NET SDK 8.0 or newer
 - BepInEx installed in the Valheim folder
-- Publicized assemblies in `valheim_Data\Managed\publicized_assemblies`
+
+You do not need to make publicized assemblies. The build makes them for you (see below).
 
 ## Quick Start
 
@@ -20,11 +21,26 @@ dotnet build .\YourModName.csproj
 
 The built DLL will be in `bin\Debug`. Copy it to `Valheim\BepInEx\plugins`.
 
-You can also build and install the template DLL in one step:
+You can also build and install the DLL in one step:
 
 ```powershell
 .\build.ps1 -Configuration Debug -Install
 ```
+
+## Publicized Assemblies
+
+Much of Valheim's code is private. A publicized assembly is a copy of a game DLL with everything made public, so your mod can use that code.
+
+This template uses [BepInEx.AssemblyPublicizer.MSBuild](https://github.com/BepInEx/BepInEx.AssemblyPublicizer). Each build reads these DLLs from `valheim_Data\Managed` and writes public copies into `obj\`:
+
+```text
+assembly_valheim.dll
+assembly_guiutils.dll
+assembly_utils.dll
+SoftReferenceableAssets.dll
+```
+
+The build does not change your game files. After a Valheim update, the next build uses the new DLLs. You do not need a `publicized_assemblies` folder. The first build downloads the package from NuGet, so it needs an internet connection.
 
 ## Configuration
 
@@ -40,7 +56,6 @@ If your Steam library is somewhere else, set one or more environment variables b
 $env:VALHEIM_INSTALL = "D:\SteamLibrary\steamapps\common\Valheim"
 $env:VALHEIM_MANAGED = "$env:VALHEIM_INSTALL\valheim_Data\Managed"
 $env:BEPINEX_PATH = "$env:VALHEIM_INSTALL\BepInEx"
-$env:PUBLICIZED_PATH = "$env:VALHEIM_MANAGED\publicized_assemblies"
 ```
 
 ## Dependency Check
@@ -51,34 +66,13 @@ Run this before building:
 powershell -ExecutionPolicy Bypass -File .\check-dependencies.ps1
 ```
 
-The default Valheim path is:
-
-```text
-C:\Program Files (x86)\Steam\steamapps\common\Valheim
-```
-
-If the user's Valheim folder is somewhere else:
+If your Valheim folder is not in the default place:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\check-dependencies.ps1 -ValheimInstall "D:\SteamLibrary\steamapps\common\Valheim"
 ```
 
-The most common missing dependency is:
-
-```text
-valheim_Data\Managed\publicized_assemblies
-```
-
-This project expects these files in that folder:
-
-```text
-assembly_valheim_publicized.dll
-assembly_guiutils_publicized.dll
-assembly_utils_publicized.dll
-SoftReferenceableAssets_publicized.dll
-```
-
-If the build reports missing `BepInEx`, `0Harmony`, or Unity/Valheim assemblies, run `powershell -ExecutionPolicy Bypass -File .\check-dependencies.ps1` and fix the missing items it reports.
+If the build reports missing `BepInEx`, `0Harmony`, or Unity or Valheim assemblies, run the dependency check and fix the items it reports.
 
 ## License
 
