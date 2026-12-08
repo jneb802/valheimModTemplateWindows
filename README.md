@@ -13,6 +13,7 @@ A minimal template for creating Valheim mods with BepInEx on Windows.
 
 ```powershell
 cd valheimModTemplateWindows
+powershell -ExecutionPolicy Bypass -File .\check-dependencies.ps1
 powershell -ExecutionPolicy Bypass -File .\rename-mod.ps1 YourModName YourAuthorName
 dotnet build .\YourModName.csproj
 ```
@@ -41,6 +42,43 @@ $env:VALHEIM_MANAGED = "$env:VALHEIM_INSTALL\valheim_Data\Managed"
 $env:BEPINEX_PATH = "$env:VALHEIM_INSTALL\BepInEx"
 $env:PUBLICIZED_PATH = "$env:VALHEIM_MANAGED\publicized_assemblies"
 ```
+
+## Dependency Check
+
+Run this before building:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\check-dependencies.ps1
+```
+
+The default Valheim path is:
+
+```text
+C:\Program Files (x86)\Steam\steamapps\common\Valheim
+```
+
+If the user's Valheim folder is somewhere else:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\check-dependencies.ps1 -ValheimInstall "D:\SteamLibrary\steamapps\common\Valheim"
+```
+
+The most common missing dependency is:
+
+```text
+valheim_Data\Managed\publicized_assemblies
+```
+
+This project expects these files in that folder:
+
+```text
+assembly_valheim_publicized.dll
+assembly_guiutils_publicized.dll
+assembly_utils_publicized.dll
+SoftReferenceableAssets_publicized.dll
+```
+
+If the build reports missing `BepInEx`, `0Harmony`, or Unity/Valheim assemblies, run `powershell -ExecutionPolicy Bypass -File .\check-dependencies.ps1` and fix the missing items it reports.
 
 ## License
 
