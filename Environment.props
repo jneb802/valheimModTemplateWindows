@@ -11,7 +11,6 @@
         <BEPINEX_PATH Condition="'$(BEPINEX_PATH)' == ''">$(VALHEIM_INSTALL)\BepInEx</BEPINEX_PATH>
         <BEPINEX_CORE Condition="'$(BEPINEX_CORE)' == ''">$(BEPINEX_PATH)\core</BEPINEX_CORE>
         <BEPINEX_PLUGINS Condition="'$(BEPINEX_PLUGINS)' == ''">$(BEPINEX_PATH)\plugins</BEPINEX_PLUGINS>
-        <PUBLICIZED_PATH Condition="'$(PUBLICIZED_PATH)' == ''">$(VALHEIM_MANAGED)\publicized_assemblies</PUBLICIZED_PATH>
     </PropertyGroup>
 
     <!-- BepInEx and Harmony -->
@@ -78,22 +77,30 @@
         </Reference>
     </ItemGroup>
 
-    <!-- Valheim Game Assemblies (publicized) -->
+    <!--
+      Valheim game assemblies.
+      BepInEx.AssemblyPublicizer.MSBuild makes public copies of these DLLs in obj\ during each build,
+      so your mod can use private game code. After a Valheim update, the next build uses the new DLLs.
+    -->
     <ItemGroup>
-        <Reference Include="assembly_valheim">
-            <HintPath>$(PUBLICIZED_PATH)\assembly_valheim_publicized.dll</HintPath>
+        <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="assembly_valheim" Publicize="true">
+            <HintPath>$(VALHEIM_MANAGED)\assembly_valheim.dll</HintPath>
             <Private>false</Private>
         </Reference>
-        <Reference Include="assembly_guiutils">
-            <HintPath>$(PUBLICIZED_PATH)\assembly_guiutils_publicized.dll</HintPath>
+        <Reference Include="assembly_guiutils" Publicize="true">
+            <HintPath>$(VALHEIM_MANAGED)\assembly_guiutils.dll</HintPath>
             <Private>false</Private>
         </Reference>
-        <Reference Include="assembly_utils">
-            <HintPath>$(PUBLICIZED_PATH)\assembly_utils_publicized.dll</HintPath>
+        <Reference Include="assembly_utils" Publicize="true">
+            <HintPath>$(VALHEIM_MANAGED)\assembly_utils.dll</HintPath>
             <Private>false</Private>
         </Reference>
-        <Reference Include="SoftReferenceableAssets">
-            <HintPath>$(PUBLICIZED_PATH)\SoftReferenceableAssets_publicized.dll</HintPath>
+        <Reference Include="SoftReferenceableAssets" Publicize="true">
+            <HintPath>$(VALHEIM_MANAGED)\SoftReferenceableAssets.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>
